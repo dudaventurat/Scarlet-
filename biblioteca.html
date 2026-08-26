@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Biblioteca Acadêmica</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f4f7;
+      color:#333;
+    }
+
+    /* HEADER */
+
+    header{
+      background:#7b1e2b;
+      color:white;
+      text-align:center;
+      padding:45px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1{
+      font-size:42px;
+      margin-bottom:10px;
+    }
+
+    header p{
+      font-size:15px;
+      opacity:0.9;
+    }
+
+    .container{
+      max-width:1350px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    /* ÁREAS */
+
+    .areas{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+      gap:25px;
+    }
+
+    .area-card{
+      background:white;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transition:0.25s;
+    }
+
+    .area-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .area-card img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .area-content{
+      padding:28px;
+    }
+
+    .area-content h2{
+      color:#7b1e2b;
+      margin-bottom:12px;
+      font-size:32px;
+    }
+
+    .area-content p{
+      color:#666;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .area-content button{
+      background:#7b1e2b;
+      color:white;
+      border:none;
+      padding:13px 22px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .area-content button:hover{
+      opacity:0.9;
+    }
+
+    /* SEÇÕES */
+
+    .section{
+      display:none;
+      background:white;
+      margin-top:35px;
+      padding:35px;
+      border-radius:24px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .section.active{
+      display:block;
+    }
+
+    .section-top{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-bottom:25px;
+      flex-wrap:wrap;
+      gap:15px;
+    }
+
+    .section h2{
+      color:#7b1e2b;
+      font-size:34px;
+    }
+
+    .close-btn{
+      background:#d9d9d9;
+      border:none;
+      padding:10px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .close-btn:hover{
+      background:#c9c9c9;
+    }
+
+    /* CURSOS */
+
+    .courses-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+      gap:20px;
+    }
+
+    .course{
+      background:#f8f8f8;
+      padding:24px;
+      border-radius:20px;
+      transition:0.2s;
+    }
+
+    .course:hover{
+      background:#f0e6e8;
+    }
+
+    .course h3{
+      color:#7b1e2b;
+      margin-bottom:10px;
+      font-size:24px;
+    }
+
+    .course p{
+      color:#666;
+      line-height:1.6;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+
+    .course button{
+      background:#7b1e2b;
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+    }
+
+    /* LIVROS */
+
+    .books-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:24px;
+    }
+
+    .book{
+      background:#f8f8f8;
+      border-radius:22px;
+      overflow:hidden;
+      transition:0.25s;
+    }
+
+    .book:hover{
+      transform:translateY(-5px);
+    }
+
+    .book img{
+      width:100%;
+      height:220px;
+      object-fit:cover;
+    }
+
+    .book-info{
+      padding:22px;
+    }
+
+    .book-info h3{
+      color:#7b1e2b;
+      margin-bottom:10px;
+    }
+
+    .book-info p{
+      color:#666;
+      line-height:1.6;
+      margin-bottom:18px;
+      font-size:14px;
+    }
+
+    .book-info button{
+      background:#7b1e2b;
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+    }
+
+    footer{
+      text-align:center;
+      padding:35px;
+      color:#777;
+      margin-top:40px;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Biblioteca Acadêmica</h1>
+
+    <p>
+      Explore áreas universitárias, cursos e livros acadêmicos
+    </p>
+
+  </header>
+
+  <div class="container">
+
+    <!-- ÁREAS -->
+
+    <div class="areas">
+
+      <div class="area-card">
+
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="area-content">
+
+          <h2>Humanas</h2>
+
+          <p>
+            Direito, psicologia,
+            administração e comportamento humano.
+          </p>
+
+          <button onclick="showCourses('humanas')">
+            Explorar Área
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="area-card">
+
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="area-content">
+
+          <h2>Exatas</h2>
+
+          <p>
+            Computação, engenharia,
+            arquitetura e tecnologia.
+          </p>
+
+          <button onclick="showCourses('exatas')">
+            Explorar Área
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="area-card">
+
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1200&auto=format&fit=crop">
+
+        <div class="area-content">
+
+          <h2>Saúde</h2>
+
+          <p>
+            Medicina, enfermagem,
+            biomedicina e área clínica.
+          </p>
+
+          <button onclick="showCourses('saude')">
+            Explorar Área
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- CURSOS -->
+
+    <div class="section" id="coursesSection">
+
+      <div class="section-top">
+
+        <h2 id="courseTitle">
+          Cursos
+        </h2>
+
+        <button class="close-btn" onclick="closeCourses()">
+          Fechar
+        </button>
+
+      </div>
+
+      <div class="courses-grid" id="coursesGrid">
+
+      </div>
+
+    </div>
+
+    <!-- LIVROS -->
+
+    <div class="section" id="booksSection">
+
+      <div class="section-top">
+
+        <h2 id="bookTitle">
+          Livros
+        </h2>
+
+        <button class="close-btn" onclick="closeBooks()">
+          Fechar
+        </button>
+
+      </div>
+
+      <div class="books-grid" id="booksGrid">
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Biblioteca Acadêmica Universitária
+  </footer>
+
+  <script>
+
+    function showCourses(area){
+
+      const section =
+      document.getElementById("coursesSection");
+
+      const grid =
+      document.getElementById("coursesGrid");
+
+      const title =
+      document.getElementById("courseTitle");
+
+      section.classList.add("active");
+
+      /* HUMANAS */
+
+      if(area === "humanas"){
+
+        title.innerText = "Cursos de Humanas";
+
+        grid.innerHTML = `
+
+          <div class="course">
+            <h3>Direito</h3>
+            <p>Legislação e práticas jurídicas.</p>
+            <button onclick="showBooks('direito')">
+              Explorar Livros
+            </button>
+          </div>
+
+          <div class="course">
+            <h3>Psicologia</h3>
+            <p>Comportamento humano e saúde mental.</p>
+            <button onclick="showBooks('psicologia')">
+              Explorar Livros
+            </button>
+          </div>
+
+          <div class="course">
+            <h3>Administração</h3>
+            <p>Gestão empresarial e liderança.</p>
+            <button onclick="showBooks('administracao')">
+              Explorar Livros
+            </button>
+          </div>
+
+        `;
+      }
+
+      /* EXATAS */
+
+      if(area === "exatas"){
+
+        title.innerText = "Cursos de Exatas";
+
+        grid.innerHTML = `
+
+          <div class="course">
+            <h3>Ciência da Computação</h3>
+            <p>Programação e tecnologia.</p>
+            <button onclick="showBooks('computacao')">
+              Explorar Livros
+            </button>
+          </div>
+
+          <div class="course">
+            <h3>Engenharia</h3>
+            <p>Projetos industriais e inovação.</p>
+            <button onclick="showBooks('engenharia')">
+              Explorar Livros
+            </button>
+          </div>
+
+          <div class="course">
+            <h3>Arquitetura</h3>
+            <p>Urbanismo e design arquitetônico.</p>
+            <button onclick="showBooks('arquitetura')">
+              Explorar Livros
+            </button>
+          </div>
+
+        `;
+      }
+
+      /* SAÚDE */
+
+      if(area === "saude"){
+
+        title.innerText = "Cursos da Saúde";
+
+        grid.innerHTML = `
+
+          <div class="course">
+            <h3>Medicina</h3>
+            <p>Diagnósticos e práticas clínicas.</p>
+            <button onclick="showBooks('medicina')">
+              Explorar Livros
+            </button>
+          </div>
+
+          <div class="course">
+            <h3>Enfermagem</h3>
+            <p>Cuidados hospitalares e clínicos.</p>
+            <button onclick="showBooks('enfermagem')">
+              Explorar Livros
+            </button>
+          </div>
+
+          <div class="course">
+            <h3>Biomedicina</h3>
+            <p>Pesquisas e análises laboratoriais.</p>
+            <button onclick="showBooks('biomedicina')">
+              Explorar Livros
+            </button>
+          </div>
+
+        `;
+      }
+    }
+
+    function showBooks(course){
+
+      const section =
+      document.getElementById("booksSection");
+
+      const grid =
+      document.getElementById("booksGrid");
+
+      const title =
+      document.getElementById("bookTitle");
+
+      section.classList.add("active");
+
+      /* DIREITO */
+
+      if(course === "direito"){
+
+        title.innerText = "Livros de Direito";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1505664194779-8beaceb93744?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Direito Constitucional</h3>
+
+              <p>
+                Fundamentos jurídicos
+                e legislação brasileira.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* PSICOLOGIA */
+
+      if(course === "psicologia"){
+
+        title.innerText = "Livros de Psicologia";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Psicologia Moderna</h3>
+
+              <p>
+                Emoções e comportamento humano.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* ADMINISTRAÇÃO */
+
+      if(course === "administracao"){
+
+        title.innerText = "Livros de Administração";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Gestão Empresarial</h3>
+
+              <p>
+                Estratégias corporativas
+                e liderança.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* COMPUTAÇÃO */
+
+      if(course === "computacao"){
+
+        title.innerText = "Livros de Computação";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Programação Avançada</h3>
+
+              <p>
+                Desenvolvimento de software
+                e programação.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* ENGENHARIA */
+
+      if(course === "engenharia"){
+
+        title.innerText = "Livros de Engenharia";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Engenharia Industrial</h3>
+
+              <p>
+                Processos industriais
+                e inovação.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* ARQUITETURA */
+
+      if(course === "arquitetura"){
+
+        title.innerText = "Livros de Arquitetura";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Design Arquitetônico</h3>
+
+              <p>
+                Urbanismo e projetos modernos.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* MEDICINA */
+
+      if(course === "medicina"){
+
+        title.innerText = "Livros de Medicina";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Anatomia Humana</h3>
+
+              <p>
+                Estudos clínicos
+                e anatomia médica.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* ENFERMAGEM */
+
+      if(course === "enfermagem"){
+
+        title.innerText = "Livros de Enfermagem";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Cuidados Clínicos</h3>
+
+              <p>
+                Assistência hospitalar
+                e procedimentos clínicos.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+
+      /* BIOMEDICINA */
+
+      if(course === "biomedicina"){
+
+        title.innerText = "Livros de Biomedicina";
+
+        grid.innerHTML = `
+
+          <div class="book">
+
+            <img src="https://images.unsplash.com/photo-1532187643603-ba119ca4109e?q=80&w=1200&auto=format&fit=crop">
+
+            <div class="book-info">
+
+              <h3>Análises Clínicas</h3>
+
+              <p>
+                Pesquisas laboratoriais
+                e exames biomédicos.
+              </p>
+
+              <button onclick="alert('Livro aberto!')">
+                Abrir Livro
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      }
+    }
+
+    function closeCourses(){
+
+      document
+      .getElementById("coursesSection")
+      .classList.remove("active");
+
+    }
+
+    function closeBooks(){
+
+      document
+      .getElementById("booksSection")
+      .classList.remove("active");
+
+    }
+
+  </script>
+
+</body>
+</html>

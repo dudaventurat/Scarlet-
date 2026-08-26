@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Serviços e Suporte</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f4f7;
+      color:#333;
+    }
+
+    header{
+      background:#7b1e2b;
+      color:white;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1{
+      font-size:34px;
+      margin-bottom:10px;
+    }
+
+    header p{
+      opacity:0.9;
+      font-size:15px;
+    }
+
+    .container{
+      max-width:1200px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    .top-banner{
+      background:white;
+      padding:30px;
+      border-radius:22px;
+      margin-bottom:30px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+.portal-link,
+.portal-link:visited,
+.portal-link:hover,
+.portal-link:active{
+    text-decoration: none;
+    color: inherit;
+}
+    .banner-text h2{
+      color:#7b1e2b;
+      margin-bottom:12px;
+      font-size:28px;
+    }
+
+    .banner-text p{
+      color:#666;
+      line-height:1.6;
+      max-width:550px;
+    }
+
+    .support-status{
+      background:#7b1e2b;
+      color:white;
+      padding:22px 28px;
+      border-radius:18px;
+      text-align:center;
+      min-width:220px;
+    }
+
+    .support-status h3{
+      font-size:15px;
+      margin-bottom:8px;
+      opacity:0.8;
+    }
+
+    .support-status h1{
+      font-size:28px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px,1fr));
+      gap:22px;
+    }
+
+    .card{
+      background:white;
+      padding:28px;
+      border-radius:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transition:0.25s;
+      cursor:pointer;
+      border:1px solid #eee;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .card h3{
+      color:#7b1e2b;
+      margin-bottom:12px;
+      font-size:20px;
+    }
+
+    .card p{
+      color:#666;
+      line-height:1.6;
+      font-size:14px;
+      margin-bottom:18px;
+    }
+
+    .card button{
+      background:#7b1e2b;
+      color:white;
+      border:none;
+      padding:12px 18px;
+      border-radius:12px;
+      cursor:pointer;
+      transition:0.2s;
+      font-size:14px;
+    }
+
+    .card button:hover{
+      opacity:0.9;
+    }
+
+    .bottom-box{
+      margin-top:35px;
+      background:white;
+      padding:30px;
+      border-radius:22px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .bottom-box h2{
+      color:#7b1e2b;
+      margin-bottom:15px;
+      font-size:26px;
+    }
+
+    .bottom-box p{
+      color:#666;
+      line-height:1.7;
+      margin-bottom:20px;
+    }
+
+    .contact-info{
+      display:flex;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .contact-item{
+      background:#f7f7f7;
+      padding:18px;
+      border-radius:14px;
+      flex:1;
+      min-width:220px;
+    }
+
+    .contact-item h4{
+      color:#7b1e2b;
+      margin-bottom:8px;
+    }
+
+    .contact-item p{
+      margin:0;
+      color:#555;
+      font-size:14px;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      color:#777;
+      margin-top:30px;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Serviços e Suporte</h1>
+
+    <p>
+      Atendimento acadêmico, suporte técnico e serviços institucionais
+    </p>
+
+  </header>
+
+  <div class="container">
+
+    <div class="top-banner">
+
+      <div class="banner-text">
+
+        <h2>Central de Atendimento</h2>
+
+        <p>
+          Acesse serviços acadêmicos, acompanhe solicitações,
+          fale com o suporte e resolva questões administrativas
+          diretamente pelo portal universitário.
+        </p>
+
+      </div>
+
+      <div class="support-status">
+
+        <h3>Status do Atendimento</h3>
+
+        <h1>Online</h1>
+
+      </div>
+
+    </div>
+
+    
+    <a href="solicitacaoacademica.html" class="portal-link">
+    <div class="grid">
+      <div class="card">
+        <h3>Solicitações Acadêmicas</h3>
+        <p>
+          Solicite documentos, históricos escolares,
+          declarações e comprovantes acadêmicos.
+        </p>
+        <button>Acessar</button>
+      </div>
+      </a>
+
+      <div class="card">
+
+        <h3>Suporte Técnico</h3>
+
+        <p>
+          Resolva problemas relacionados ao portal,
+          acesso à conta e sistemas da universidade.
+        </p>
+
+        <button>Acessar</button>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Financeiro</h3>
+
+        <p>
+          Consulte boletos, pagamentos, mensalidades
+          e comprovantes financeiros.
+        </p>
+
+        <button>Acessar</button>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Atendimento ao Aluno</h3>
+
+        <p>
+          Tire dúvidas gerais e acompanhe orientações
+          acadêmicas e institucionais.
+        </p>
+
+        <button>Acessar</button>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Status de Solicitações</h3>
+
+        <p>
+          Acompanhe pedidos enviados e visualize
+          atualizações do atendimento.
+        </p>
+
+        <button>Acompanhar</button>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Atualização Cadastral</h3>
+
+        <p>
+          Atualize dados pessoais, contatos e
+          informações do estudante.
+        </p>
+
+        <button>Atualizar</button>
+
+      </div>
+
+    </div>
+
+    <div class="bottom-box">
+
+      <h2>Canais de Atendimento</h2>
+
+      <p>
+        Entre em contato com os setores da universidade
+        através dos canais oficiais disponíveis no portal.
+      </p>
+
+      <div class="contact-info">
+
+        <div class="contact-item">
+          <h4>Email Acadêmico</h4>
+          <p>suporte@universidade.edu</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>Telefone</h4>
+          <p>(47) 4000-2026</p>
+        </div>
+
+        <div class="contact-item">
+          <h4>Horário de Atendimento</h4>
+          <p>08:00 às 22:00</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Portal Acadêmico • Todos os direitos reservados
+  </footer>
+
+</body>
+</html>

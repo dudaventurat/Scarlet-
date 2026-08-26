@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SAC • Scarlet University</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:
+    linear-gradient(rgba(45,0,10,.75),rgba(45,0,10,.75)),
+    url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+/* CARD */
+
+.sac-box{
+    width:100%;
+    max-width:750px;
+    background:white;
+    border-radius:35px;
+    overflow:hidden;
+    box-shadow:0 25px 50px rgba(0,0,0,.25);
+}
+
+/* TOPO */
+
+.sac-top{
+    background:linear-gradient(135deg,#5a0015,#c21842);
+    color:white;
+    text-align:center;
+    padding:50px;
+}
+
+.sac-top h1{
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.sac-top p{
+    opacity:.9;
+}
+
+/* FORM */
+
+.sac-form{
+    padding:45px;
+}
+
+.input-group{
+    margin-bottom:20px;
+}
+
+.input-group label{
+    display:block;
+    margin-bottom:8px;
+    color:#5a0015;
+    font-weight:600;
+}
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+    width:100%;
+    padding:16px;
+    border:2px solid #eee;
+    border-radius:15px;
+    outline:none;
+    transition:.3s;
+}
+
+.input-group input:focus,
+.input-group select:focus,
+.input-group textarea:focus{
+    border-color:#c21842;
+}
+
+textarea{
+    resize:none;
+}
+
+/* BOTÃO */
+
+.btn{
+    width:100%;
+    border:none;
+    padding:18px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#8b0d24,#c21842);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:translateY(-3px);
+}
+
+/* CONTATO */
+
+.info{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    text-align:center;
+    background:#fff4f7;
+    border-top:1px solid #eee;
+}
+
+.info-item{
+    padding:25px;
+}
+
+.info-item h3{
+    color:#c21842;
+    margin-bottom:8px;
+}
+
+.info-item p{
+    color:#555;
+    font-size:14px;
+}
+
+@media(max-width:700px){
+
+.info{
+    grid-template-columns:1fr;
+}
+
+.sac-top h1{
+    font-size:32px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sac-box">
+
+    <div class="sac-top">
+        <h1>Central de Atendimento</h1>
+        <p>Estamos aqui para ajudar você.</p>
+    </div>
+
+    <div class="sac-form">
+
+        <form>
+
+            <div class="input-group">
+                <label>Nome</label>
+                <input type="text" placeholder="Digite seu nome">
+            </div>
+
+            <div class="input-group">
+                <label>E-mail</label>
+                <input type="email" placeholder="Digite seu e-mail">
+            </div>
+
+            <div class="input-group">
+                <label>Assunto</label>
+                <select>
+                    <option>Dúvida Acadêmica</option>
+                    <option>Portal do Aluno</option>
+                    <option>Financeiro</option>
+                    <option>Matrícula</option>
+                    <option>Outro</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Mensagem</label>
+                <textarea rows="6" placeholder="Digite sua mensagem"></textarea>
+            </div>
+
+            <button class="btn">
+                Enviar Mensagem
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="info">
+
+        <div class="info-item">
+            <h3>Email</h3>
+            <p>contato@scarlet.edu</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Telefone</h3>
+            <p>(47) 4000-0000</p>
+        </div>
+
+        <div class="info-item">
+            <h3>Atendimento</h3>
+            <p>Segunda a Sexta<br>08h às 18h</p>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

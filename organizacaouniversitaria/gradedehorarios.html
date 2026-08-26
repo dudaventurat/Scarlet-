@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade de Horários</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f4f7;
+      color:#333;
+    }
+
+    header{
+      background:#7b1e2b;
+      color:white;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1{
+      font-size:34px;
+      margin-bottom:10px;
+    }
+
+    header p{
+      opacity:0.9;
+      font-size:15px;
+    }
+
+    .container{
+      max-width:1250px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    .top-info{
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      margin-bottom:30px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .info-box h3{
+      color:#7b1e2b;
+      margin-bottom:8px;
+      font-size:16px;
+    }
+
+    .info-box p{
+      color:#666;
+      font-size:14px;
+    }
+
+    .schedule-table{
+      width:100%;
+      border-collapse:collapse;
+      background:white;
+      border-radius:20px;
+      overflow:hidden;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .schedule-table th{
+      background:#7b1e2b;
+      color:white;
+      padding:18px;
+      font-size:14px;
+    }
+
+    .schedule-table td{
+      padding:18px;
+      text-align:center;
+      border-bottom:1px solid #eee;
+      font-size:14px;
+    }
+
+    /* ALTERAÇÃO AQUI */
+    .subject{
+      background:#f8f1f2;
+      border-radius:10px;
+      padding:10px;
+      font-weight:bold;
+      color:#7b1e2b;
+    }
+
+    .empty{
+      color:#bbb;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      color:#777;
+      margin-top:30px;
+      font-size:14px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Grade de Horários</h1>
+
+    <p>
+      Organize sua rotina acadêmica e acompanhe suas disciplinas
+    </p>
+
+  </header>
+
+  <div class="container">
+
+    <div class="top-info">
+
+      <div class="info-box">
+        <h3>Curso</h3>
+        <p>Engenharia de Produção</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Semestre</h3>
+        <p>2026.1</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Turno</h3>
+        <p>Noturno</p>
+      </div>
+
+      <div class="info-box">
+        <h3>Disciplinas</h3>
+        <p>8 Matérias Ativas</p>
+      </div>
+
+    </div>
+
+    <table class="schedule-table">
+
+      <tr>
+        <th>Horário</th>
+        <th>Segunda</th>
+        <th>Terça</th>
+        <th>Quarta</th>
+        <th>Quinta</th>
+        <th>Sexta</th>
+      </tr>
+
+      <tr>
+        <td>18:30 - 19:20</td>
+
+        <td>
+          <div class="subject">
+            Cálculo III
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Estatística
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Pesquisa Operacional
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Álgebra Linear
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Engenharia Econômica
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>19:20 - 20:10</td>
+
+        <td>
+          <div class="subject">
+            Cálculo III
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Estatística
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Pesquisa Operacional
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Álgebra Linear
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Engenharia Econômica
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>20:10 - 20:30</td>
+
+        <td class="empty">Intervalo</td>
+        <td class="empty">Intervalo</td>
+        <td class="empty">Intervalo</td>
+        <td class="empty">Intervalo</td>
+        <td class="empty">Intervalo</td>
+      </tr>
+
+      <tr>
+        <td>20:30 - 21:20</td>
+
+        <td>
+          <div class="subject">
+            Gestão da Produção
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Logística
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Probabilidade
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Gestão da Produção
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Logística
+          </div>
+        </td>
+      </tr>
+
+      <tr>
+        <td>21:20 - 22:10</td>
+
+        <td>
+          <div class="subject">
+            Gestão da Produção
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Logística
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Probabilidade
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Gestão da Produção
+          </div>
+        </td>
+
+        <td>
+          <div class="subject">
+            Logística
+          </div>
+        </td>
+      </tr>
+
+    </table>
+
+  </div>
+
+  <footer>
+    © 2026 Portal Acadêmico • Todos os direitos reservados
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Professores - Arquitetura</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#f7f3f4,#ffffff);
+    color:#222;
+}
+
+header{
+    background:#5a0015;
+    color:white;
+    padding:20px 60px;
+}
+
+header a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+}
+
+.container{
+    max-width:1100px;
+    margin:80px auto;
+    padding:0 20px;
+}
+
+h1{
+    color:#5a0015;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:40px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.professor-card{
+    background:white;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.professor-card:hover{
+    transform:translateY(-8px);
+}
+
+.professor-card img{
+    width:100px;
+    height:100px;
+    border-radius:50%;
+    object-fit:cover;
+    margin-bottom:15px;
+}
+
+.professor-card h3{
+    color:#5a0015;
+    margin-bottom:10px;
+}
+
+.area{
+    color:#c21842;
+    font-weight:600;
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    margin:60px 0;
+    color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="arquitetura.html">← Voltar</a>
+</header>
+
+<div class="container">
+
+    <h1>Professores de Arquitetura</h1>
+
+    <p class="subtitle">
+        Corpo docente especializado em projetos arquitetônicos, design e inovação espacial.
+    </p>
+
+    <div class="grid">
+
+        <div class="professor-card">
+            <img src="https://randomuser.me/api/portraits/women/33.jpg">
+            <h3>Dra. Helena Martins</h3>
+            <p class="area">Projeto Arquitetônico</p>
+            <p>Especialista em criação de projetos residenciais, comerciais e institucionais.</p>
+        </div>
+
+        <div class="professor-card">
+            <img src="https://randomuser.me/api/portraits/men/40.jpg">
+            <h3>Prof. Ricardo Almeida</h3>
+            <p class="area">Desenho Técnico</p>
+            <p>Atua no desenvolvimento de representações gráficas e documentação arquitetônica.</p>
+        </div>
+
+        <div class="professor-card">
+            <img src="https://randomuser.me/api/portraits/women/56.jpg">
+            <h3>Dra. Marina Costa</h3>
+            <p class="area">Conforto Ambiental</p>
+            <p>Pesquisadora em iluminação, ventilação natural e eficiência energética.</p>
+        </div>
+
+        <div class="professor-card">
+            <img src="https://randomuser.me/api/portraits/men/64.jpg">
+            <h3>Prof. Eduardo Rocha</h3>
+            <p class="area">Materiais e Construção</p>
+            <p>Especialista em tecnologias construtivas e aplicação de materiais inovadores.</p>
+        </div>
+
+        <div class="professor-card">
+            <img src="https://randomuser.me/api/portraits/women/45.jpg">
+            <h3>Dra. Juliana Ferreira</h3>
+            <p class="area">Design de Interiores</p>
+            <p>Atua em composição de ambientes, ergonomia e estética dos espaços internos.</p>
+        </div>
+
+        <div class="professor-card">
+            <img src="https://randomuser.me/api/portraits/men/28.jpg">
+            <h3>Prof. Gabriel Souza</h3>
+            <p class="area">Modelagem 3D e BIM</p>
+            <p>Especialista em softwares de modelagem digital e gestão de projetos arquitetônicos.</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Scarlet University • Arquitetura
+</footer>
+
+</body>
+</html>

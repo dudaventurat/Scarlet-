@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solicitações Acadêmicas</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f4f7;
+      display:flex;
+      color:#333;
+    }
+
+    /* MENU */
+
+    .sidebar{
+      width:280px;
+      height:100vh;
+      background:#7b1e2b;
+      position:fixed;
+      left:0;
+      top:0;
+      padding-top:25px;
+      color:white;
+    }
+
+    .logo{
+      padding:0 25px 25px;
+      border-bottom:1px solid rgba(255,255,255,0.15);
+    }
+
+    .logo h1{
+      font-size:24px;
+      margin-bottom:8px;
+    }
+
+    .logo p{
+      font-size:13px;
+      opacity:0.8;
+      line-height:1.5;
+    }
+
+    .menu{
+      margin-top:20px;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .menu button{
+      background:none;
+      border:none;
+      color:white;
+      text-align:left;
+      padding:16px 25px;
+      font-size:15px;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .menu button:hover{
+      background:rgba(255,255,255,0.12);
+    }
+
+    .menu .active{
+      background:white;
+      color:#7b1e2b;
+      font-weight:bold;
+      border-left:5px solid white;
+    }
+
+    /* CONTEÚDO */
+
+    .content{
+      margin-left:280px;
+      width:100%;
+      padding:40px;
+    }
+
+    .top-banner{
+      background:white;
+      padding:30px;
+      border-radius:22px;
+      margin-bottom:35px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .banner-text h2{
+      color:#7b1e2b;
+      margin-bottom:12px;
+      font-size:30px;
+    }
+
+    .banner-text p{
+      color:#666;
+      line-height:1.7;
+      max-width:550px;
+    }
+
+    .status-box{
+      background:#7b1e2b;
+      color:white;
+      padding:24px 30px;
+      border-radius:18px;
+      text-align:center;
+      min-width:220px;
+    }
+
+    .status-box h3{
+      font-size:15px;
+      margin-bottom:8px;
+      opacity:0.8;
+    }
+
+    .status-box h1{
+      font-size:34px;
+    }
+
+    /* TELA */
+
+    .screen{
+      display:none;
+    }
+
+    .screen.active{
+      display:block;
+    }
+
+    /* AVISO */
+
+    .empty-state{
+      background:white;
+      padding:70px 40px;
+      border-radius:24px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      text-align:center;
+      max-width:750px;
+      margin:auto;
+    }
+
+    .empty-icon{
+      width:95px;
+      height:95px;
+      background:#f8f1f2;
+      color:#7b1e2b;
+      border-radius:50%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:45px;
+      font-weight:bold;
+      margin:0 auto 25px;
+    }
+
+    .empty-state h2{
+      color:#7b1e2b;
+      margin-bottom:12px;
+      font-size:32px;
+    }
+
+    .empty-state p{
+      color:#666;
+      line-height:1.7;
+      margin-bottom:28px;
+      font-size:15px;
+    }
+
+    .empty-state button{
+      background:#7b1e2b;
+      color:white;
+      border:none;
+      padding:14px 24px;
+      border-radius:14px;
+      cursor:pointer;
+      font-size:15px;
+      transition:0.2s;
+    }
+
+    .empty-state button:hover{
+      opacity:0.9;
+    }
+
+    /* CONTEÚDO DOS MENUS */
+
+    .card{
+      background:white;
+      padding:30px;
+      border-radius:22px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .card h2{
+      color:#7b1e2b;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#666;
+      line-height:1.7;
+    }
+
+    footer{
+      text-align:center;
+      padding:30px;
+      color:#777;
+      font-size:14px;
+      margin-top:30px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- MENU -->
+
+  <div class="sidebar">
+
+    <div class="logo">
+
+      <h1>Solicitações</h1>
+
+      <p>
+        Central acadêmica de protocolos e serviços
+      </p>
+
+    </div>
+
+    <div class="menu">
+
+      <button class="active" onclick="showScreen('inicio', this)">
+        Status e Solicitações
+      </button>
+
+      <button onclick="showScreen('historico', this)">
+        Histórico Escolar
+      </button>
+
+      <button onclick="showScreen('matricula', this)">
+        Declaração de Matrícula
+      </button>
+
+      <button onclick="showScreen('trancamento', this)">
+        Trancamento de Disciplina
+      </button>
+
+      <button onclick="showScreen('financeiro', this)">
+        Financeiro
+      </button>
+
+      <button onclick="showScreen('cadastro', this)">
+        Atualização Cadastral
+      </button>
+
+      <button onclick="showScreen('atendimento', this)">
+        Atendimento Acadêmico
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- CONTEÚDO -->
+
+  <div class="content">
+
+    <div class="top-banner">
+
+      <div class="banner-text">
+
+        <h2>Painel de Solicitações</h2>
+
+        <p>
+          Acompanhe solicitações acadêmicas e visualize
+          informações institucionais diretamente pelo portal.
+        </p>
+
+      </div>
+
+      <div class="status-box">
+
+        <h3>Solicitações Pendentes</h3>
+
+        <h1>0</h1>
+
+      </div>
+
+    </div>
+
+    <!-- TELA INICIAL -->
+
+    <div class="screen active" id="inicio">
+
+      <div class="empty-state">
+
+        <div class="empty-icon">
+          !
+        </div>
+
+        <h2>Nenhuma solicitação encontrada</h2>
+
+        <p>
+          Você ainda não possui solicitações acadêmicas
+          registradas no sistema universitário.
+        </p>
+
+        <button>
+          Nova Solicitação
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- HISTÓRICO -->
+
+    <div class="screen" id="historico">
+
+      <div class="card">
+
+        <h2>Histórico Escolar</h2>
+
+        <p>
+          Consulte disciplinas cursadas, notas,
+          frequência e desempenho acadêmico completo.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- MATRÍCULA -->
+
+    <div class="screen" id="matricula">
+
+      <div class="card">
+
+        <h2>Declaração de Matrícula</h2>
+
+        <p>
+          Emita comprovantes de vínculo acadêmico
+          atualizados pela universidade.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- TRANCAMENTO -->
+
+    <div class="screen" id="trancamento">
+
+      <div class="card">
+
+        <h2>Trancamento de Disciplina</h2>
+
+        <p>
+          Solicite cancelamento temporário
+          de matérias do semestre atual.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- FINANCEIRO -->
+
+    <div class="screen" id="financeiro">
+
+      <div class="card">
+
+        <h2>Financeiro</h2>
+
+        <p>
+          Consulte boletos, mensalidades
+          e comprovantes financeiros.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- CADASTRO -->
+
+    <div class="screen" id="cadastro">
+
+      <div class="card">
+
+        <h2>Atualização Cadastral</h2>
+
+        <p>
+          Atualize informações pessoais,
+          contatos e dados acadêmicos.
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- ATENDIMENTO -->
+
+    <div class="screen" id="atendimento">
+
+      <div class="card">
+
+        <h2>Atendimento Acadêmico</h2>
+
+        <p>
+          Entre em contato com os setores
+          institucionais da universidade.
+        </p>
+
+      </div>
+
+    </div>
+
+    <footer>
+      © 2026 Portal Acadêmico • Todos os direitos reservados
+    </footer>
+
+  </div>
+
+  <script>
+
+    function showScreen(id, button){
+
+      const screens =
+      document.querySelectorAll('.screen');
+
+      screens.forEach(screen => {
+        screen.classList.remove('active');
+      });
+
+      document.getElementById(id)
+      .classList.add('active');
+
+      const buttons =
+      document.querySelectorAll('.menu button');
+
+      buttons.forEach(btn => {
+        btn.classList.remove('active');
+      });
+
+      button.classList.add('active');
+    }
+
+  </script>
+
+</body>
+</html>

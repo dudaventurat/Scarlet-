@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Organização Universitária</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f4f7;
+      color:#333;
+    }
+
+    header{
+      background:#7b1e2b;
+      color:white;
+      padding:30px;
+      text-align:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1{
+      font-size:34px;
+      margin-bottom:10px;
+    }
+
+    header p{
+      opacity:0.9;
+      font-size:15px;
+    }
+
+    .container{
+      max-width:1150px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(260px,1fr));
+      gap:22px;
+    }
+
+    .card{
+      background:white;
+      padding:28px;
+      border-radius:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transition:0.25s;
+      cursor:pointer;
+      border:1px solid #eee;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .card h3{
+      color:#7b1e2b;
+      margin-bottom:12px;
+      font-size:20px;
+    }
+
+    .card p{
+      color:#666;
+      line-height:1.6;
+      font-size:14px;
+    }
+
+    .top-banner{
+      background:white;
+      padding:30px;
+      border-radius:22px;
+      margin-bottom:30px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:20px;
+    }
+
+    .banner-text h2{
+      color:#7b1e2b;
+      margin-bottom:10px;
+      font-size:28px;
+    }
+
+    .banner-text p{
+      color:#666;
+      max-width:500px;
+      line-height:1.6;
+    }
+
+    .semester-box{
+      background:#7b1e2b;
+      color:white;
+      padding:22px 28px;
+      border-radius:18px;
+      text-align:center;
+      min-width:180px;
+    }
+
+    .semester-box h3{
+      font-size:15px;
+      margin-bottom:8px;
+      opacity:0.8;
+    }
+
+    .semester-box h1{
+      font-size:34px;
+    }
+
+    footer{
+      text-align:center;
+      padding:25px;
+      color:#777;
+      margin-top:30px;
+      font-size:14px;
+    }
+a{
+    text-decoration: none;
+}
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <h1>Organização Universitária</h1>
+
+    <p>
+      Gerencie horários, calendário acadêmico e atividades da universidade
+    </p>
+
+  </header>
+
+  <div class="container">
+
+    <div class="top-banner">
+
+      <div class="banner-text">
+
+        <h2>Painel de Organização</h2>
+
+        <p>
+          Acompanhe compromissos acadêmicos, organize sua rotina
+          universitária e mantenha todas as informações importantes
+          centralizadas em um único ambiente.
+        </p>
+
+      </div>
+
+      <div class="semester-box">
+
+        <h3>Semestre Atual</h3>
+
+        <h1>2026.1</h1>
+
+      </div>
+
+    </div>
+
+    <a href="gradedehorarios.html" class="portal-link">
+    <div class="grid">
+      <div class="card">
+        <h3>Grade de Horários</h3>
+        <p>
+          Organize suas disciplinas, horários de aula e rotina semanal.
+        </p>
+      </div>
+      </a>
+
+      <div class="card">
+
+        <h3>Calendário Acadêmico</h3>
+
+        <p>
+          Consulte provas, eventos, feriados e datas importantes
+          do semestre.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Avisos da Universidade</h3>
+
+        <p>
+          Receba comunicados oficiais e atualizações institucionais.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Atividades Extracurriculares</h3>
+
+        <p>
+          Participe de projetos, palestras, workshops e eventos acadêmicos.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Planejamento Acadêmico</h3>
+
+        <p>
+          Visualize metas, organize tarefas e acompanhe compromissos.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Agenda Universitária</h3>
+
+        <p>
+          Centralize atividades, apresentações e reuniões acadêmicas.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Portal Acadêmico • Todos os direitos reservados
+  </footer>
+
+</body>
+</html>

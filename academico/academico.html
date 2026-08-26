@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Acadêmico</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background: #f4f4f4;
+      color:#333;
+    }
+
+    header{
+      background: #7b1e2b;
+      color:white;
+      padding:25px;
+      text-align:center;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    header h1{
+      font-size:32px;
+      margin-bottom:8px;
+    }
+
+    header p{
+      opacity:0.9;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:40px auto;
+      padding:20px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      transition:0.3s;
+      cursor:pointer;
+    }
+
+    .card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 6px 18px rgba(0,0,0,0.12);
+    }
+
+    .card h3{
+      margin-bottom:10px;
+      color:#7b1e2b;
+    }
+
+    .card p{
+      font-size:14px;
+      color:#666;
+      line-height:1.5;
+    }
+
+    footer{
+      text-align:center;
+      padding:20px;
+      margin-top:40px;
+      color:#777;
+      font-size:14px;
+    }
+
+    .portal-link{
+    display:block;
+    text-decoration:none;
+    color:inherit;
+}
+
+.portal-link h3{
+    color:#7b1e2b;
+    text-decoration:none;
+    margin-bottom:10px;
+}
+
+.portal-link p{
+    color:#666;
+    text-decoration:none;
+    line-height:1.6;
+}
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Área Acadêmica</h1>
+    <p>Acompanhe sua vida universitária em um só lugar.</p>
+  </header>
+
+  <div class="container">
+
+    <div class="grid">
+
+      <div class="card">
+        <h3>Notas</h3>
+        <p>Visualize suas notas e desempenho nas disciplinas.</p>
+      </div>
+
+      <div class="card">
+        <h3>Frequência</h3>
+        <p>Consulte sua presença e acompanhe faltas.</p>
+      </div>
+
+   <a href="progresso.html" class="portal-link">
+    <div class="card">
+        <h3>Progresso</h3>
+        <p>Acompanhe sua evolução e conclusão do curso.</p>
+    </div>
+</a>
+
+      <div class="card">
+        <h3>Histórico Escolar</h3>
+        <p>Acesse seu histórico acadêmico completo.</p>
+      </div>
+
+      <div class="card">
+        <h3>Carga Horária</h3>
+        <p>Confira horas concluídas e pendentes do curso.</p>
+      </div>
+
+      <div class="card">
+        <h3>Matrículas</h3>
+        <p>Inscreva-se ou cancele disciplinas facilmente.</p>
+      </div>
+
+      <div class="card">
+        <h3>Avaliações</h3>
+        <p>Avalie disciplinas e professores da universidade.</p>
+      </div>
+
+      <div class="card">
+        <h3>Calendário Acadêmico</h3>
+        <p>Confira datas importantes, provas e eventos do semestre.</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026 Portal Acadêmico • Todos os direitos reservados
+  </footer>
+
+</body>
+</html>

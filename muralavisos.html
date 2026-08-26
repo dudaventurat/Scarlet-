@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Mural de Avisos | Scarlet University</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f6fa;
+}
+
+header{
+    background:linear-gradient(135deg,#5a0015,#c21842);
+    color:white;
+    padding:25px 60px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:700;
+}
+
+.back-btn{
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,.15);
+    padding:12px 22px;
+    border-radius:30px;
+}
+
+.hero{
+    background:white;
+    text-align:center;
+    padding:70px 30px;
+}
+
+.hero h1{
+    font-size:50px;
+    color:#5a0015;
+}
+
+.hero p{
+    color:#666;
+    margin-top:15px;
+}
+
+.avisos{
+    max-width:1200px;
+    margin:auto;
+    padding:50px 25px;
+    display:grid;
+    gap:25px;
+}
+
+.aviso{
+    background:white;
+    border-radius:25px;
+    padding:30px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+    border-left:8px solid #c21842;
+}
+
+.aviso h2{
+    color:#5a0015;
+    margin-bottom:10px;
+}
+
+.data{
+    color:#c21842;
+    font-weight:600;
+    margin-bottom:15px;
+}
+
+.aviso p{
+    color:#444;
+    line-height:1.8;
+}
+
+.importante{
+    border-left:8px solid #ff9800;
+}
+
+.estagio{
+    border-left:8px solid #2196f3;
+}
+
+.evento{
+    border-left:8px solid #4caf50;
+}
+
+@media(max-width:768px){
+
+header{
+    padding:20px;
+}
+
+.hero h1{
+    font-size:36px;
+}
+
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+
+<div class="logo">SCARLET</div>
+
+<a href="index.html" class="back-btn">
+← Voltar
+</a>
+
+</header>
+
+<section class="hero">
+
+<h1>Mural de Avisos</h1>
+
+<p>
+Fique por dentro das novidades, comunicados e oportunidades da universidade.
+</p>
+
+</section>
+
+<section class="avisos">
+
+<div class="aviso importante">
+<h2>Início das Provas Finais</h2>
+<div class="data">03 de Junho de 2026</div>
+<p>
+As provas finais terão início na próxima semana. Consulte seu horário no Portal Acadêmico.
+</p>
+</div>
+
+<div class="aviso evento">
+<h2>Feira de Profissões Scarlet</h2>
+<div class="data">10 de Junho de 2026</div>
+<p>
+Participe da feira com empresas parceiras, palestras e oportunidades de networking.
+</p>
+</div>
+
+<div class="aviso estagio">
+<h2>Vagas de Estágio Disponíveis</h2>
+<div class="data">12 de Junho de 2026</div>
+<p>
+Novas oportunidades para alunos de Computação, Engenharia, Administração e Direito.
+</p>
+</div>
+
+<div class="aviso">
+<h2>Atualização da Biblioteca Digital</h2>
+<div class="data">15 de Junho de 2026</div>
+<p>
+Mais de 500 novos livros e artigos científicos foram adicionados à plataforma.
+</p>
+</div>
+
+<div class="aviso evento">
+<h2>Campeonato Interclasse Scarlet</h2>
+<div class="data">20 de Junho de 2026</div>
+<p>
+Inscrições abertas para futsal, vôlei, basquete e tênis de mesa.
+</p>
+</div>
+
+</section>
+
+</body>
+</html>

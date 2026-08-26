@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Teste Vocacional - Scarlet University</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins', sans-serif;
+}
+
+body{
+    background:linear-gradient(to bottom,#f7f3f4,#ffffff);
+    color:#222;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(61, 0, 13, 0.9);
+    backdrop-filter:blur(10px);
+    padding:18px 60px;
+    z-index:1000;
+}
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    color:white;
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:2px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:500;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:#ff8aa5;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:60vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    position:relative;
+    margin-top:70px;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(rgba(20,0,5,0.7), rgba(20,0,5,0.7)),
+    url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=2070&q=80');
+    background-size:cover;
+    background-position:center;
+    z-index:0;
+}
+
+.hero h1{
+    font-size:60px;
+    z-index:2;
+    position:relative;
+}
+
+.hero p{
+    font-size:18px;
+    margin-top:10px;
+    color:#f8dce3;
+    z-index:2;
+    position:relative;
+}
+
+/* ================= CONTEÚDO ================= */
+
+.container{
+    max-width:900px;
+    margin:80px auto;
+    padding:0 20px;
+}
+
+/* CARD INTRO */
+
+.card{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.card h2{
+    color:#5a0015;
+    margin-bottom:15px;
+}
+
+/* ================= QUESTÕES ================= */
+
+.quiz{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.08);
+}
+
+.question{
+    margin-bottom:30px;
+}
+
+.question h3{
+    margin-bottom:15px;
+    color:#5a0015;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.options label{
+    background:#f7f3f4;
+    padding:12px 15px;
+    border-radius:12px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.options label:hover{
+    background:#ffe3ea;
+}
+
+/* ================= BOTÃO ================= */
+
+.btn{
+    display:inline-block;
+    margin-top:30px;
+    padding:15px 35px;
+    background:linear-gradient(45deg,#8b0d24,#c21842);
+    color:white;
+    border-radius:50px;
+    text-decoration:none;
+    transition:0.3s;
+    border:none;
+    cursor:pointer;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* ================= RESULTADO ================= */
+
+.result{
+    display:none;
+    margin-top:40px;
+    padding:30px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#5a0015,#c21842);
+    color:white;
+    text-align:center;
+}
+
+.result h2{
+    margin-bottom:10px;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    margin-top:80px;
+    color:#666;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">SCARLET</div>
+        <a href="index.html">Voltar ao site</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <div>
+        <h1>Teste Vocacional</h1>
+        <p>Descubra qual área combina mais com você</p>
+    </div>
+</section>
+
+<div class="container">
+
+    <div class="card">
+        <h2>Como funciona?</h2>
+        <p>
+            Responda algumas perguntas simples e descubra se você combina mais com
+            Exatas, Humanas ou Saúde. Não existe resposta certa — apenas a sua preferência.
+        </p>
+    </div>
+
+    <div class="quiz">
+
+        <div class="question">
+            <h3>1. O que você mais gosta de fazer?</h3>
+            <div class="options">
+                <label><input type="radio" name="q1"> Resolver problemas e cálculos</label>
+                <label><input type="radio" name="q1"> Ler, escrever e debater ideias</label>
+                <label><input type="radio" name="q1"> Ajudar pessoas e cuidar da saúde</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <h3>2. Qual matéria você prefere?</h3>
+            <div class="options">
+                <label><input type="radio" name="q2"> Matemática / Física</label>
+                <label><input type="radio" name="q2"> História / Filosofia</label>
+                <label><input type="radio" name="q2"> Biologia / Química</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <h3>3. Como você trabalha melhor?</h3>
+            <div class="options">
+                <label><input type="radio" name="q3"> Com lógica e análise</label>
+                <label><input type="radio" name="q3"> Com criatividade e comunicação</label>
+                <label><input type="radio" name="q3"> Com empatia e cuidado</label>
+            </div>
+        </div>
+
+        <button class="btn" onclick="mostrarResultado()">
+            Ver resultado
+        </button>
+
+        <div class="result" id="resultado">
+            <h2>Seu resultado:</h2>
+            <p id="textoResultado"></p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Scarlet University • Teste Vocacional
+</footer>
+
+<script>
+
+function mostrarResultado(){
+
+let exatas = 0;
+let humanas = 0;
+let saude = 0;
+
+/* ================= PERGUNTA 1 ================= */
+if(document.querySelector('input[name="q1"]:checked')){
+
+let q1 = document.querySelector('input[name="q1"]:checked').parentElement.innerText;
+
+if(q1.includes("Resolver")){
+    exatas++;
+} 
+else if(q1.includes("Ler")){
+    humanas++;
+} 
+else if(q1.includes("Ajudar")){
+    saude++;
+}
+
+}
+
+/* ================= PERGUNTA 2 ================= */
+if(document.querySelector('input[name="q2"]:checked')){
+
+let q2 = document.querySelector('input[name="q2"]:checked').parentElement.innerText;
+
+if(q2.includes("Matemática")){
+    exatas++;
+} 
+else if(q2.includes("História")){
+    humanas++;
+} 
+else if(q2.includes("Biologia")){
+    saude++;
+}
+
+}
+
+/* ================= PERGUNTA 3 ================= */
+if(document.querySelector('input[name="q3"]:checked')){
+
+let q3 = document.querySelector('input[name="q3"]:checked').parentElement.innerText;
+
+if(q3.includes("lógica")){
+    exatas++;
+} 
+else if(q3.includes("criatividade")){
+    humanas++;
+} 
+else if(q3.includes("empatia")){
+    saude++;
+}
+
+}
+
+/* ================= CURSOS DA UNIVERSIDADE ================= */
+
+let curso = "";
+let descricao = "";
+let link = "";
+
+/* EXATAS */
+if(exatas > humanas && exatas > saude){
+    curso = "Ciência da Computação ";
+    descricao = "Você tem perfil lógico e analítico. Perfeito para tecnologia, programação, inteligência artificial e inovação digital.";
+    link = "portaldeestudos/estudos.html";
+}
+
+/* HUMANAS */
+else if(humanas > exatas && humanas > saude){
+    curso = "Direito ";
+    descricao = "Você gosta de argumentação, leitura e interpretação. Ideal para carreira jurídica, social e comunicação.";
+    link = "portaldeestudos/estudos.html";
+}
+
+/* SAÚDE */
+else if(saude > exatas && saude > humanas){
+    curso = "Medicina ";
+    descricao = "Você tem perfil cuidador e humano. Ideal para atuar com saúde, pacientes e impacto direto na vida das pessoas.";
+    link = "portaldeestudos/estudos.html";
+}
+
+/* EMPATE */
+else{
+    curso = "Administração ";
+    descricao = "Você tem perfil versátil e equilibrado. Ideal para gestão, liderança e empreendedorismo.";
+    link = "portaldeestudos/estudos.html";
+}
+
+/* ================= MOSTRAR RESULTADO ================= */
+
+document.getElementById("resultado").innerHTML = `
+<h2>Seu curso ideal é:</h2>
+<h1 style="margin:15px 0;">${curso}</h1>
+<p>${descricao}</p>
+
+<a href="${link}" class="btn" style="margin-top:25px; display:inline-block;">
+Acessar área do curso
+</a>
+`;
+
+document.getElementById("resultado").style.display = "block";
+
+}
+
+</script>

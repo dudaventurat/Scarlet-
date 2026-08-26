@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Área Social Scarlet</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* RESET */
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f5f7;
+overflow-x:hidden;
+}
+
+/* HEADER */
+header{
+background:#5a0015;
+color:white;
+padding:18px 40px;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+header h1{
+font-size:24px;
+}
+
+/* CONTAINER */
+.container{
+max-width:1300px;
+margin:auto;
+padding:25px;
+display:grid;
+grid-template-columns:280px 1fr;
+gap:25px;
+}
+
+/* SIDEBAR */
+.sidebar{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+/* CARD */
+.card{
+background:white;
+border-radius:20px;
+padding:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* PERFIL */
+.profile{
+text-align:center;
+}
+
+.profile img{
+width:90px;
+height:90px;
+border-radius:50%;
+object-fit:cover;
+margin-bottom:10px;
+}
+
+.profile h2{
+color:#5a0015;
+font-size:18px;
+}
+
+.profile p{
+color:#777;
+font-size:13px;
+}
+
+/* STATS */
+.stats{
+display:flex;
+justify-content:space-between;
+margin-top:15px;
+font-size:12px;
+}
+
+.stats strong{
+display:block;
+color:#5a0015;
+font-size:14px;
+}
+
+/* LINKS LATERAIS */
+.side-title{
+color:#5a0015;
+margin-bottom:10px;
+font-size:16px;
+}
+
+.side-list{
+list-style:none;
+font-size:13px;
+color:#444;
+}
+
+.side-list li{
+padding:8px 0;
+border-bottom:1px solid #eee;
+}
+
+/* BOTÃO VOLTAR */
+.back{
+display:block;
+text-align:center;
+margin-top:10px;
+padding:10px;
+background:#7b1e2b;
+color:white;
+border-radius:12px;
+text-decoration:none;
+transition:.3s;
+font-size:13px;
+}
+
+.back:hover{
+background:#a0002c;
+transform:translateY(-2px);
+}
+
+/* FEED */
+.feed{
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+/* NOVO POST */
+.new-post{
+background:white;
+padding:20px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.new-post textarea{
+width:100%;
+border:none;
+outline:none;
+resize:none;
+font-size:14px;
+}
+
+.publish{
+margin-top:10px;
+padding:10px 18px;
+border:none;
+border-radius:20px;
+background:#7b1e2b;
+color:white;
+cursor:pointer;
+transition:.3s;
+}
+
+.publish:hover{
+background:#a0002c;
+}
+
+/* POST */
+.post{
+background:white;
+border-radius:20px;
+padding:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+transition:.3s;
+}
+
+.post:hover{
+transform:translateY(-3px);
+}
+
+/* HEADER POST */
+.post-header{
+display:flex;
+gap:12px;
+align-items:center;
+margin-bottom:10px;
+}
+
+.post-header img{
+width:50px;
+height:50px;
+border-radius:50%;
+object-fit:cover;
+}
+
+/* USER */
+.post-user h3{
+font-size:14px;
+color:#5a0015;
+}
+
+.post-user span{
+font-size:12px;
+color:#777;
+}
+
+/* TEXT */
+.post p{
+font-size:14px;
+margin-bottom:10px;
+color:#333;
+line-height:1.5;
+}
+
+/* IMAGE */
+.post img.post-image{
+width:100%;
+border-radius:15px;
+margin-top:10px;
+}
+
+/* ACTIONS */
+.actions{
+display:flex;
+gap:10px;
+margin-top:10px;
+}
+
+.btn-action{
+flex:1;
+padding:10px;
+border:none;
+border-radius:10px;
+background:#f1f1f1;
+cursor:pointer;
+transition:.25s;
+font-weight:500;
+font-size:13px;
+}
+
+.btn-action:hover{
+background:#7b1e2b;
+color:white;
+transform:translateY(-2px);
+box-shadow:0 10px 15px rgba(123,30,43,0.25);
+}
+
+.btn-action:active{
+transform:scale(0.95);
+}
+
+/* RESPONSIVO */
+@media(max-width:900px){
+.container{
+grid-template-columns:1fr;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Área Social Scarlet</h1>
+</header>
+
+<div class="container">
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+<div class="card profile">
+
+<img src="https://randomuser.me/api/portraits/women/44.jpg">
+
+<h2>Eduarda</h2>
+<p>@eduarda</p>
+
+<div class="stats">
+<div><strong>248</strong>Amigos</div>
+<div><strong>89</strong>Posts</div>
+<div><strong>1.2k</strong>Curtidas</div>
+</div>
+
+<a href="../index.html" class="back">← Voltar ao Portal Scarlet</a>
+
+</div>
+
+<div class="card">
+
+<h3 class="side-title">🔥 Em Alta</h3>
+<ul class="side-list">
+<li>#Interclasse2026</li>
+<li>#ScarletFest</li>
+<li>#FeiraDeProfissões</li>
+<li>#HackathonScarlet</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h3 class="side-title">📅 Próximos Eventos</h3>
+<ul class="side-list">
+<li>05/06 • Interclasse</li>
+<li>08/06 • Feira de Profissões</li>
+<li>12/06 • Festa Junina</li>
+<li>18/06 • Hackathon</li>
+</ul>
+
+</div>
+
+</div>
+
+<!-- FEED -->
+<div class="feed">
+
+<div class="new-post">
+<textarea rows="3" placeholder="Compartilhe algo na Scarlet..."></textarea>
+<button class="publish">Publicar</button>
+</div>
+
+<!-- POSTS (MUITOS) -->
+
+<div class="post">
+<div class="post-header">
+<img src="https://randomuser.me/api/portraits/men/32.jpg">
+<div class="post-user">
+<h3>Lucas Martins</h3>
+<span>há 2h</span>
+</div>
+</div>
+<p>Projeto de engenharia finalizado hoje! 🚀</p>
+<div class="actions">
+<button class="btn-action">Curtir</button>
+<button class="btn-action">Comentar</button>
+<button class="btn-action">Compartilhar</button>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<img src="https://randomuser.me/api/portraits/women/68.jpg">
+<div class="post-user">
+<h3>Fernanda Lima</h3>
+<span>há 4h</span>
+</div>
+</div>
+<p>Feira de profissões foi incrível ❤️</p>
+<div class="actions">
+<button class="btn-action">Curtir</button>
+<button class="btn-action">Comentar</button>
+<button class="btn-action">Compartilhar</button>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<img src="https://randomuser.me/api/portraits/men/71.jpg">
+<div class="post-user">
+<h3>Matheus Costa</h3>
+<span>há 6h</span>
+</div>
+</div>
+<p>Ganhamos o interclasse! 🏆</p>
+<div class="actions">
+<button class="btn-action">Curtir</button>
+<button class="btn-action">Comentar</button>
+<button class="btn-action">Compartilhar</button>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<img src="https://randomuser.me/api/portraits/women/21.jpg">
+<div class="post-user">
+<h3>Beatriz Souza</h3>
+<span>há 8h</span>
+</div>
+</div>
+<p>Aulas hoje foram incríveis!</p>
+<div class="actions">
+<button class="btn-action">Curtir</button>
+<button class="btn-action">Comentar</button>
+<button class="btn-action">Compartilhar</button>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<img src="https://randomuser.me/api/portraits/men/45.jpg">
+<div class="post-user">
+<h3>Pedro Henrique</h3>
+<span>há 10h</span>
+</div>
+</div>
+<p>Biblioteca digital salvando vidas 😂</p>
+<div class="actions">
+<button class="btn-action">Curtir</button>
+<button class="btn-action">Comentar</button>
+<button class="btn-action">Compartilhar</button>
+</div>
+</div>
+
+<div class="post">
+<div class="post-header">
+<img src="https://randomuser.me/api/portraits/women/52.jpg">
+<div class="post-user">
+<h3>Juliana Alves</h3>
+<span>há 12h</span>
+</div>
+</div>
+<p>Quem vai na festa junina? 🎉</p>
+<div class="actions">
+<button class="btn-action">Curtir</button>
+<button class="btn-action">Comentar</button>
+<button class="btn-action">Compartilhar</button>
+</div>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

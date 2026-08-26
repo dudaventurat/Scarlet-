@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Comunicação Acadêmica</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      background:#f2f4f7;
+      height:100vh;
+      display:flex;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar{
+      width:32%;
+      background:#ffffff;
+      border-right:1px solid #ddd;
+      display:flex;
+      flex-direction:column;
+      overflow-y:auto;
+    }
+
+    .sidebar header{
+      background:#7b1e2b;
+      color:white;
+      padding:22px;
+      font-size:20px;
+      font-weight:bold;
+      letter-spacing:0.5px;
+    }
+
+    .subtitle{
+      padding:12px 15px;
+      font-size:12px;
+      color:#777;
+      border-bottom:1px solid #eee;
+      background:#fafafa;
+    }
+
+    .contact{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:15px;
+      border-bottom:1px solid #f3f3f3;
+      cursor:pointer;
+      transition:0.2s;
+    }
+
+    .contact:hover{
+      background:#f7f7f7;
+    }
+
+    .contact img{
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      object-fit:cover;
+    }
+
+    .contact-info h4{
+      font-size:14px;
+      color:#222;
+      margin-bottom:4px;
+    }
+
+    .contact-info p{
+      font-size:12px;
+      color:#777;
+    }
+
+    /* CHAT */
+
+    .chat{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      background:#eef1f5;
+    }
+
+    .chat-header{
+      background:#7b1e2b;
+      color:white;
+      padding:15px 20px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .chat-header img{
+      width:45px;
+      height:45px;
+      border-radius:50%;
+      border:2px solid white;
+    }
+
+    .chat-header-info h3{
+      font-size:16px;
+      margin-bottom:2px;
+    }
+
+    .chat-header-info p{
+      font-size:12px;
+      opacity:0.8;
+    }
+
+    .messages{
+      flex:1;
+      padding:25px;
+      overflow-y:auto;
+    }
+
+    .msg{
+      max-width:65%;
+      padding:12px 15px;
+      margin-bottom:12px;
+      border-radius:14px;
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    .me{
+      background:#7b1e2b;
+      color:white;
+      margin-left:auto;
+    }
+
+    .them{
+      background:white;
+      border:1px solid #ddd;
+    }
+
+    /* TELA INICIAL */
+
+    .welcome-screen{
+      height:100%;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      color:#555;
+      padding:30px;
+    }
+
+    .welcome-screen h2{
+      color:#7b1e2b;
+      margin-bottom:15px;
+      font-size:36px;
+    }
+
+    .welcome-screen p{
+      max-width:500px;
+      line-height:1.6;
+      margin-bottom:30px;
+    }
+
+    .welcome-card{
+      background:white;
+      padding:25px;
+      border-radius:18px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+      width:340px;
+    }
+
+    .welcome-card h4{
+      color:#7b1e2b;
+      margin-bottom:15px;
+    }
+
+    .welcome-card ul{
+      list-style:none;
+    }
+
+    .welcome-card li{
+      padding:12px 0;
+      border-bottom:1px solid #eee;
+      font-size:14px;
+    }
+
+    .welcome-card li:last-child{
+      border-bottom:none;
+    }
+
+    /* INPUT */
+
+    .input-area{
+      display:flex;
+      padding:15px;
+      background:#fff;
+      border-top:1px solid #ddd;
+      gap:10px;
+    }
+
+    input{
+      flex:1;
+      padding:13px 16px;
+      border-radius:30px;
+      border:1px solid #ccc;
+      outline:none;
+      font-size:14px;
+    }
+
+    button{
+      padding:12px 18px;
+      border:none;
+      border-radius:30px;
+      background:#7b1e2b;
+      color:white;
+      cursor:pointer;
+      transition:0.2s;
+      font-size:14px;
+    }
+
+    button:hover{
+      opacity:0.9;
+    }
+
+    
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR -->
+
+  <div class="sidebar">
+
+    <header>Professores</header>
+
+    <div class="subtitle">
+      Comunicação institucional da universidade
+    </div>
+
+    <div class="contact" onclick="openChat('Carlos Almeida', 12)">
+      <img src="https://i.pravatar.cc/150?img=12">
+      <div class="contact-info">
+        <h4>Carlos Almeida</h4>
+        <p>Cálculo (I, II, III)</p>
+      </div>
+    </div>
+
+    <div class="contact" onclick="openChat('Mariana Souza', 5)">
+      <img src="https://i.pravatar.cc/150?img=5">
+      <div class="contact-info">
+        <h4>Mariana Souza</h4>
+        <p>Estatística</p>
+      </div>
+    </div>
+
+    <div class="contact" onclick="openChat('Rafael Lima', 8)">
+      <img src="https://i.pravatar.cc/150?img=8">
+      <div class="contact-info">
+        <h4>Rafael Lima</h4>
+        <p>Gestão da Produção</p>
+      </div>
+    </div>
+
+    <div class="contact" onclick="openChat('Juliana Martins', 49)">
+      <img src="https://i.pravatar.cc/150?img=49">
+      <div class="contact-info">
+        <h4>Juliana Martins</h4>
+        <p>Pesquisa Operacional</p>
+      </div>
+    </div>
+
+    <div class="contact" onclick="openChat('Fernando Rocha', 52)">
+      <img src="https://i.pravatar.cc/150?img=52">
+      <div class="contact-info">
+        <h4>Fernando Rocha</h4>
+        <p>Engenharia Econômica</p>
+      </div>
+    </div>
+
+    <div class="contact" onclick="openChat('Patrícia Alves', 32)">
+      <img src="https://i.pravatar.cc/150?img=32">
+      <div class="contact-info">
+        <h4>Patrícia Alves</h4>
+        <p>Álgebra Linear</p>
+      </div>
+    </div>
+
+    <div class="contact" onclick="openChat('André Costa', 60)">
+      <img src="https://i.pravatar.cc/150?img=60">
+      <div class="contact-info">
+        <h4>André Costa</h4>
+        <p>Logística e Cadeia de Suprimentos</p>
+      </div>
+    </div>
+
+    <div class="contact" onclick="openChat('Luiza Mendes', 41)">
+      <img src="https://i.pravatar.cc/150?img=41">
+      <div class="contact-info">
+        <h4>Luiza Mendes</h4>
+        <p>Probabilidade</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHAT -->
+
+  <div class="chat">
+
+    <div class="chat-header">
+
+      <img src="https://i.pravatar.cc/150?img=12" id="chatImg">
+
+      <div class="chat-header-info">
+        <h3 id="chatName">Selecione um professor</h3>
+        <p id="chatSubject">
+          Comunicação acadêmica institucional
+        </p>
+      </div>
+
+    </div>
+
+    <div class="messages" id="messages">
+
+      <div class="welcome-screen">
+
+        <h2>Comunicação Acadêmica</h2>
+
+        <p>
+          Selecione um professor ao lado para iniciar uma conversa,
+          tirar dúvidas sobre disciplinas e acompanhar comunicados.
+        </p>
+
+        <div class="welcome-card">
+
+          <h4>Funcionalidades</h4>
+
+          <ul>
+            <li>Conversa com professores</li>
+            <li>Suporte acadêmico</li>
+            <li>Envio de dúvidas</li>
+            <li>Comunicação institucional</li>
+          </ul>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <div class="input-area">
+      <input type="text" placeholder="Digite sua mensagem...">
+      <button>Enviar</button>
+    </div>
+
+  </div>
+
+  <script>
+
+    const subjects = {
+
+      "Carlos Almeida": "Cálculo (I, II, III)",
+
+      "Mariana Souza": "Estatística",
+
+      "Rafael Lima": "Gestão da Produção",
+
+      "Juliana Martins": "Pesquisa Operacional",
+
+      "Fernando Rocha": "Engenharia Econômica",
+
+      "Patrícia Alves": "Álgebra Linear",
+
+      "André Costa": "Logística e Cadeia de Suprimentos",
+
+      "Luiza Mendes": "Probabilidade"
+
+    };
+
+    function openChat(name, img){
+
+      document.getElementById("chatName").innerText = name;
+
+      document.getElementById("chatSubject").innerText =
+      subjects[name];
+
+      document.getElementById("chatImg").src =
+      "https://i.pravatar.cc/150?img=" + img;
+
+      document.getElementById("messages").innerHTML = `
+
+        <div class="msg them">
+          Olá! Este é o canal oficial da disciplina de
+          ${subjects[name]}.
+        </div>
+
+        <div class="msg me">
+          Boa tarde, professor(a).
+        </div>
+
+        <div class="msg them">
+          Boa tarde! Como posso ajudar você hoje?
+        </div>
+
+      `;
+    }
+
+  </script>
+
+</body>
+</html>
